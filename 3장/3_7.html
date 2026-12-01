@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>데이터 목록을 가진 텍스트 입력</title>
+    </head>
+    <h3>어떤 종목을 나갈까?</h3><br>
+    <strong>&lt;datalist&gt;를 이용해 선택목록을 제공하는 사례</strong>
+    <hr>
+    <form>
+        종목 : <input type="text" list="first"><br>
+        <datalist id="first">
+            <option value="피지크"></option>
+            <option value="보디빌딩"></option>
+            <option value="클래식피지크"></option>
+            <option value="스포츠모델"></option>
+        </datalist>
+        언제 나갈까? : <input type="text" list="second"><br>
+        <datalist id="second">
+            <option value="7"></option>
+            <option value="8"></option>
+            <option value="9"></option>
+            <option value="10"></option>
+        </datalist>
+    </form>
+</html>
