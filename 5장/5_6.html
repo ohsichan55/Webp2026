@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>z-index 프로퍼티</title>
+        <style>
+            div {position :absolute;}
+            img {position : absolute;}
+            #a1 { z-index : -3; left : 10px; top : 20px; }
+            #a2 { z-index : 2; left : 40px; top : 30px; }
+            #a3 { z-index : 3; left : 80px; top : 40px; }
+            #a4 { z-index : 7; left : 120px; top : 50px; }
+        </style>
+    </head>
+    <body>
+        <h3>z-index 프로퍼티</h3>
+        <hr>
+        <div>
+            <img id="a1" src="media/christmastree.png" width="100" height="140" alt="트리1">
+            <img id="a2" src="media/christmastree.png" width="100" height="140" alt="트리2">
+            <img id="a3" src="media/christmastree.png" width="100" height="140" alt="트리3">
+            <img id="a4" src="media/christmastree.png" width="100" height="140" alt="트리4">
+        </div>
+    </body>
+</html>
