@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>비트 연산</title>
+        <script>
+            function digit8(v)
+            {
+                let str="";
+                for(let i=0;i<8;i++)
+                {
+                    if((v & 0x80))str+="1";
+                    else str +="0";
+                }
+                return str;
+            }
+        </script>
+    </head>
+    <body>
+        <h3>비트 논리 연산과 시프트 연산</h3>
+        <hr>
+        <script>
+            // 비트 논리 연산 //
+            // a & b and 연산 두 비트 모두 1이면 1 아니면 0
+            // a | b or 연산 두 비트 모두 0이면 0 아니면 1
+            // a ^ b xor 연산 두 비트가 다르면 1 같으면 0
+            // ~a 비트 NOT 연산 1을 0으로 0을 1로 변환
+            // 비트 시프트 연산 //
+            // a<<b 산술적 왼쪽 시프트 곱하기 2의 효과 발생 a의 값 변화 x
+            // a>>b 산술적 오른쪽 시프트 나누기 2의 효과 발생 a의 값 변화 x
+            // a>>>b 논리적 오른쪽 시프트 a의 비트들을 오른쪽으로 b번 이동 a의 값 변화 x
+            let x=10, y=3;
+            document.write("<pre>");
+            document.write("x=" + x + ", y=" + y + "<br>");
+            document.write("x : " + digit8(x) + "<br>");
+            document.write("y : " + digit8(y) + "<br>");
+            document.write("<hr>");
+            document.write("x & y : " + digit8(x&y) + "<br>");
+            document.write("x | y : " + digit8(x|y) + "<br>");
+            document.write("x ^ y : " + digit8(x^y) + "<br>");
+            document.write("~x : " + digit8(~x) + "<br>");
+            document.write("<hr>");
+            document.write("x << 1 :      "+digit8(x<<1)+"("+(x<<1)+")<br>");
+            document.write("x >> 1 :      "+digit8(x>>1)+"("+(x>>1)+")<br>");
+            document.write("x >>> 1 :      "+digit8(x>>>1)+"("+(x>>>1)+")");
+            document.write("</pre>");
+        </script>
+    </body>
+
+</html>

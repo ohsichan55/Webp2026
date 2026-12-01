@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>While 문으로 0에서 n까지의 합</title>
+    </head>
+    <body>
+        <h3>While 문으로 0에서 n까지의 합</h3>
+        <hr>
+        <script>
+            let n=prompt("0보다 큰 정수를 입력하시오",0);
+            n=parseInt(n);
+            
+            let i=0, sum=0;
+            while(i<=n)
+            {
+                sum+=i;
+                i++;
+            }
+            document.write("0에서"+n+"까지의 합은"+sum);
+        </script>
+        
+    </body>
+</html>
