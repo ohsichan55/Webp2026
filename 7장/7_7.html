@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>String 객체의 메소드 활용</title>
+    </head>
+    <body>
+        <h3>String 객체의 메소드 활용</h3>
+        <hr>
+        <script>
+            let a = new String("Boys and Girls");   // new String()으로 String '객체' 생성 (typeof a → "object")
+            let b = "!!";                            // 문자열 리터럴 (typeof b → "string")
+            document.write("a : " + a + "<br>");     // a : Boys and Girls
+            document.write("b : " + b + "<br><hr>"); // b : !!
+
+             document.write(a.charAt(0) + "<br>");            // charAt(i) : i번째 위치의 문자 하나 반환 → B
+            document.write(a.concat(b, "입니다") + "<br>");   // concat(...) : 문자열 뒤에 인자들을 이어 붙인 새 문자열 반환 → Boys and Girls!!입니다
+            document.write(a.indexOf("s") + "<br>");         // indexOf(s) : s가 처음 나오는 위치 반환 → 3 (B=0, o=1, y=2, s=3)
+            document.write(a.indexOf("And") + "<br>");       // 대소문자를 구분하므로 "And"는 없음 → 없으면 -1 반환
+            document.write(a.slice(5, 8) + "<br>");          // slice(시작, 끝) : 시작 위치부터 끝 위치 '직전'까지 잘라냄 (5~7번) → and
+            document.write(a.substr(5, 3) + "<br>");         // substr(시작, 길이) : 시작 위치부터 길이만큼 잘라냄 (5번부터 3글자) → and
+            document.write(a.toUpperCase() + "<br>");        // toUpperCase() : 모두 대문자로 바꾼 새 문자열 반환 → BOYS AND GIRLS
+            document.write(a.replace("and", "or") + "<br>"); // replace(찾을 것, 바꿀 것) : 처음 찾은 "and"를 "or"로 바꿈 → Boys or Girls
+            document.write(" kitae ".trim() + "<br><hr>");   // trim() : 문자열 앞뒤의 공백 제거 → kitae
+
+            let sub = a.split(" ");                          // split(구분자) : 구분자(빈칸) 기준으로 나눠 '배열'로 반환 → ["Boys", "and", "Girls"]
+            document.write("a를 빈칸으로 분리<br>");
+            for(let i=0; i<sub.length; i++)                  // sub.length : 배열 원소 개수 → 3
+                document.write("sub" + i + "=" + sub[i] + "<br>"); // sub0=Boys, sub1=and, sub2=Girls
+            document.write("<hr>String 메소드를 실행 후 a와 b 변함 없음<br>");
+            document.write("a : " + a + "<br>");    // a : Boys and Girls  ← 원본 그대로
+            document.write("b : " + b + "<br>");    // b : !!              ← 원본 그대로
+        </script>
+    </body>
+</html>

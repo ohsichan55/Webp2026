@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>클래스=프로토타입</title>
+        <script>
+            // 생성자 함수 : 객체를 찍어내는 '틀' (관례상 첫 글자를 대문자로 씀)
+            // new Account(...)로 호출하면 빈 객체가 만들어지고, this가 그 새 객체를 가리킴
+            function Account(owner,code,balance){
+                // 프로퍼티 만들기 : 매개변수로 받은 값을 새 객체(this)에 저장
+                this.owner=owner;
+                this.code=code;
+                this.balance=balance;
+
+                // 메소드 만들기 : 익명 함수를 프로퍼티에 대입 → 메소드가 됨
+                this.inquiry=function() {return this.balance;}                // 잔액 조회
+                this.deposit=function(money){return this.balance+=money;}     // 저금 후 바뀐 잔액 반환
+                this.withdraw=function(money){                                // 인출 후 인출액 반환
+                    this.balance-=money;
+                    return money;
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <h3>클래스=프로토타입</h3>
+        <hr>
+        <script>
+            // 객체 생성 : 생성자 함수에 new를 붙여 실제 객체를 만듦  ← 빠져 있던 줄
+            let account = new Account("황기태", "111", 35000);
+
+            // 객체 활용
+            document.write("account : ");
+            document.write(account.owner+",");      // 황기태,
+            document.write(account.code+",");       // 111,
+            document.write(account.balance+"<br>"); // 35000
+
+            account.deposit(10000);                 // 35000 + 10000
+            document.write("10000원 저금 후 잔액은 "+account.inquiry()+"<br>"); // 45000
+            account.withdraw(5000);                 // 45000 - 5000
+            document.write("5000원 인출 후 잔액은 "+account.inquiry()+"<br>");  // 40000
+        </script>
+    </body>
+</html>
